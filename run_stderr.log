@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\face_recognition_attendance\app.py", line 6, in <module>
+    from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, Response
+ModuleNotFoundError: No module named 'flask'

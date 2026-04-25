@@ -1,0 +1,24 @@
+2026-04-26 01:57:37,809 - database.db_manager - WARNING - Primary database 'instance/attendance.db' failed with disk I/O error. Falling back to 'instance/attendance_recovered.db'.
+Traceback (most recent call last):
+  File "D:\face_recognition_attendance\database\db_manager.py", line 30, in _initialize_database
+    self.create_tables()
+  File "D:\face_recognition_attendance\database\db_manager.py", line 88, in create_tables
+    cursor.execute('''
+sqlite3.OperationalError: disk I/O error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\face_recognition_attendance\app.py", line 48, in <module>
+    db_manager = DatabaseManager()
+                 ^^^^^^^^^^^^^^^^^
+  File "D:\face_recognition_attendance\database\db_manager.py", line 22, in __init__
+    self._initialize_database()
+  File "D:\face_recognition_attendance\database\db_manager.py", line 44, in _initialize_database
+    self.create_tables()
+  File "D:\face_recognition_attendance\database\db_manager.py", line 70, in create_tables
+    conn = self.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\face_recognition_attendance\database\db_manager.py", line 61, in get_connection
+    conn.execute('PRAGMA journal_mode=MEMORY')
+sqlite3.OperationalError: disk I/O error

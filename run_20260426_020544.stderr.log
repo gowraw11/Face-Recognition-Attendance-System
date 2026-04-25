@@ -1,0 +1,14 @@
+2026-04-26 02:05:46,686 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 02:05:46,767 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 02:05:46,769 - __main__ - INFO - Database initialized successfully
+2026-04-26 02:05:46,830 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.155.71.155:5000
+2026-04-26 02:05:46,832 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-04-26 02:05:46,844 - werkzeug - INFO -  * Restarting with stat
+2026-04-26 02:05:48,197 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 02:05:48,271 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 02:05:48,271 - __main__ - INFO - Database initialized successfully
+2026-04-26 02:05:48,287 - werkzeug - WARNING -  * Debugger is active!
+2026-04-26 02:05:48,300 - werkzeug - INFO -  * Debugger PIN: 860-196-846

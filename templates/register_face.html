@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}Face Registration - Face Recognition Attendance System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-camera"></i> Face Registration</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>Instructions:</strong>
+                        <ul>
+                            <li>Look directly at the camera</li>
+                            <li>Ensure good lighting</li>
+                            <li>Remove glasses if possible</li>
+                            <li>45 samples will be captured for better accuracy</li>
+                            <li>Keep your face centered</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="startRegistration()" class="btn btn-success btn-lg" id="startBtn">
+                            <i class="fas fa-play"></i> Start Face Registration
+                        </button>
+
+                        <button onclick="trainModel()" class="btn btn-warning btn-lg" id="trainBtn"
+                            style="display: none;">
+                            <i class="fas fa-chalkboard-teacher"></i> Train Model
+                        </button>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <video id="cameraPreview" autoplay playsinline muted
+                            style="display: none; width: 100%; max-width: 520px; border-radius: 12px; border: 1px solid #dee2e6;"></video>
+                        <canvas id="captureCanvas" style="display: none;"></canvas>
+                    </div>
+
+                    <div id="progress" class="mt-3" style="display: none;">
+                        <div class="progress">
+                            <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated"
+                                role="progressbar" style="width: 0%">0%</div>
+                        </div>
+                        <p class="text-center mt-2" id="progressText">Preparing camera...</p>
+                    </div>
+
+                    <div id="result" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cameraStream = null;
+
+    async function ensureCameraStream() {
+        if (cameraStream) {
+            return cameraStream;
+        }
+
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: 'user',
+                width: { ideal: 640 },
+                height: { ideal: 480 }
+            },
+            audio: false
+        });
+
+        const video = document.getElementById('cameraPreview');
+        video.srcObject = cameraStream;
+        video.style.display = 'block';
+        await video.play();
+        return cameraStream;
+    }
+
+    function stopCameraStream() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+    }
+
+    async function captureFrames(frameCount) {
+        const video = document.getElementById('cameraPreview');
+        const canvas = document.getElementById('captureCanvas');
+        const context = canvas.getContext('2d');
+        const frames = [];
+
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+
+        for (let i = 0; i < frameCount; i++) {
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            frames.push(canvas.toDataURL('image/jpeg', 0.9));
+
+            const progress = Math.round(((i + 1) / frameCount) * 100);
+            $('#progressBar').css('width', progress + '%');
+            $('#progressBar').text(progress + '%');
+            $('#progressText').text(`Capturing samples... ${i + 1}/${frameCount}`);
+
+            await new Promise(resolve => setTimeout(resolve, 180));
+        }
+
+        return frames;
+    }
+
+    function startRegistration() {
+        var user_id = {{ current_user.id }};
+        var num_images = 45;
+
+    $('#startBtn').prop('disabled', true);
+    $('#progress').show();
+    $('#result').html('');
+    $('#progressBar').css('width', '0%');
+    $('#progressBar').text('0%');
+    $('#progressText').text('Preparing browser camera...');
+
+    (async function () {
+        try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error('This browser does not support camera access.');
+            }
+
+            await ensureCameraStream();
+            const frames = await captureFrames(num_images);
+            stopCameraStream();
+
+            $.ajax({
+                url: '/api/register_face',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    user_id: user_id,
+                    num_images: num_images,
+                    frames: frames
+                }),
+                success: function (response) {
+                    $('#progressBar').css('width', '100%');
+                    $('#progressBar').text('100%');
+
+                    if (response.success) {
+                        $('#progressText').text(`Registration complete with ${response.count} usable samples. Now train the model.`);
+                        $('#result').html(`
+                                <div class="alert alert-success">
+                                    <strong>Success!</strong> ${response.message}
+                                </div>
+                            `);
+                        $('#trainBtn').show();
+                    } else {
+                        $('#progressText').text('Registration did not complete.');
+                        $('#result').html(`
+                                <div class="alert alert-danger">
+                                    <strong>Error!</strong> ${response.message}
+                                </div>
+                            `);
+                        $('#startBtn').prop('disabled', false);
+                    }
+                },
+                error: function () {
+                    $('#progressText').text('Registration failed.');
+                    $('#result').html(`
+                            <div class="alert alert-danger">
+                                <strong>Error!</strong> Failed to register face. Check browser camera permissions and try again.
+                            </div>
+                        `);
+                    $('#startBtn').prop('disabled', false);
+                }
+            });
+        } catch (error) {
+            stopCameraStream();
+            $('#progressText').text('Unable to access the camera.');
+            $('#result').html(`
+                    <div class="alert alert-danger">
+                        <strong>Error!</strong> ${error.message}
+                    </div>
+                `);
+            $('#startBtn').prop('disabled', false);
+        }
+    })();
+    }
+
+    function trainModel() {
+        $('#trainBtn').prop('disabled', true);
+        $('#result').html(`
+            <div class="alert alert-info">
+                <strong>Training...</strong> This may take a few minutes.
+            </div>
+        `);
+
+        $.ajax({
+            url: '/api/train_model',
+            method: 'POST',
+            contentType: 'application/json',
+            success: function (response) {
+                if (response.success) {
+                    $('#result').html(`
+                        <div class="alert alert-success">
+                            <strong>Success!</strong> Model trained successfully!
+                        </div>
+                    `);
+                    setTimeout(function () {
+                        window.location.href = '/dashboard';
+                    }, 2000);
+                } else {
+                    $('#result').html(`
+                        <div class="alert alert-danger">
+                            <strong>Error!</strong> ${response.message}
+                        </div>
+                    `);
+                    $('#trainBtn').prop('disabled', false);
+                }
+            },
+            error: function () {
+                $('#result').html(`
+                    <div class="alert alert-danger">
+                        <strong>Error!</strong> Training failed. Please check if face images are available.
+                    </div>
+                `);
+                $('#trainBtn').prop('disabled', false);
+            }
+        });
+    }
+</script>
+{% endblock %}

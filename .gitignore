@@ -1,0 +1,10 @@
+instance/
+dataset/
+trainer/trainer.yml
+logs/
+exports/
+__pycache__/
+*.pyc
+.env
+venv/
+.vscode/

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\face_recognition_attendance\app.py", line 48, in <module>
+    db_manager = DatabaseManager()
+                 ^^^^^^^^^^^^^^^^^
+  File "D:\face_recognition_attendance\database\db_manager.py", line 22, in __init__
+    self.create_tables()
+  File "D:\face_recognition_attendance\database\db_manager.py", line 47, in create_tables
+    cursor.execute('''
+sqlite3.OperationalError: disk I/O error

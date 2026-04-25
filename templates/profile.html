@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Face Recognition Attendance System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 mx-auto">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0"><i class="fas fa-user-circle"></i> User Profile</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-user-circle fa-5x text-primary"></i>
+                        <h3 class="mt-2">{{ current_user.username }}</h3>
+                        <p class="text-muted">Member since: {{ now().strftime('%B %d, %Y') }}</p>
+                    </div>
+
+                    <form id="profileForm">
+                        <div class="mb-3">
+                            <label>Username</label>
+                            <input type="text" class="form-control" value="{{ current_user.username }}" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control" id="email" value="{{ current_user.email }}"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Face Registration Status</label>
+                            <div>
+                                {% if current_user.face_registered %}
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Registered</span>
+                                {% else %}
+                                <span class="badge bg-warning"><i class="fas fa-exclamation-triangle"></i> Not
+                                    Registered</span>
+                                <a href="{{ url_for('register_face') }}" class="btn btn-sm btn-primary">Register Now</a>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-save"></i> Update Profile
+                        </button>
+                    </form>
+
+                    <hr>
+
+                    <h5>Change Password</h5>
+                    <form id="passwordForm">
+                        <div class="mb-3">
+                            <label>Current Password</label>
+                            <input type="password" class="form-control" id="current_password" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>New Password</label>
+                            <input type="password" class="form-control" id="new_password" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirm_password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100">
+                            <i class="fas fa-key"></i> Change Password
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // Update profile
+        $('#profileForm').on('submit', function (e) {
+            e.preventDefault();
+
+            var email = $('#email').val();
+
+            $.ajax({
+                url: '/api/update_profile',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ email: email }),
+                success: function (response) {
+                    if (response.success) {
+                        alert('Profile updated successfully!');
+                    } else {
+                        alert('Error: ' + response.message);
+                    }
+                }
+            });
+        });
+
+        // Change password
+        $('#passwordForm').on('submit', function (e) {
+            e.preventDefault();
+
+            var current_password = $('#current_password').val();
+            var new_password = $('#new_password').val();
+            var confirm_password = $('#confirm_password').val();
+
+            if (new_password !== confirm_password) {
+                alert('New passwords do not match!');
+                return;
+            }
+
+            if (new_password.length < 6) {
+                alert('Password must be at least 6 characters!');
+                return;
+            }
+
+            $.ajax({
+                url: '/api/change_password',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    current_password: current_password,
+                    new_password: new_password
+                }),
+                success: function (response) {
+                    if (response.success) {
+                        alert('Password changed successfully!');
+                        $('#current_password, #new_password, #confirm_password').val('');
+                    } else {
+                        alert('Error: ' + response.message);
+                    }
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

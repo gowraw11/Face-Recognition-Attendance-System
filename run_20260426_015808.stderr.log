@@ -1,0 +1,84 @@
+2026-04-26 01:58:11,425 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 01:58:11,811 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 01:58:11,813 - __main__ - INFO - Database initialized successfully
+2026-04-26 01:58:13,387 - database.db_manager - INFO - User created successfully: admin (ID: 1)
+2026-04-26 01:58:13,389 - __main__ - INFO - Admin user created (username: admin, password: admin123)
+2026-04-26 01:58:13,439 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.155.71.155:5000
+2026-04-26 01:58:13,442 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-04-26 01:58:13,447 - werkzeug - INFO -  * Restarting with stat
+2026-04-26 01:58:15,861 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 01:58:15,917 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 01:58:15,917 - __main__ - INFO - Database initialized successfully
+2026-04-26 01:58:15,933 - werkzeug - WARNING -  * Debugger is active!
+2026-04-26 01:58:15,948 - werkzeug - INFO -  * Debugger PIN: 860-196-846
+2026-04-26 01:58:19,713 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:58:19] "GET / HTTP/1.1" 200 -
+2026-04-26 01:59:29,101 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:29] "GET / HTTP/1.1" 200 -
+2026-04-26 01:59:42,608 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:42] "GET / HTTP/1.1" 200 -
+2026-04-26 01:59:42,830 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:42] "[33mGET /static/images/face-recognition.svg HTTP/1.1[0m" 404 -
+2026-04-26 01:59:43,263 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:43] "GET /static/js/main.js HTTP/1.1" 200 -
+2026-04-26 01:59:43,324 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:43] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-04-26 01:59:44,122 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:44] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-26 01:59:54,689 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:54] "GET /login HTTP/1.1" 200 -
+2026-04-26 01:59:54,713 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:54] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 01:59:54,762 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:54] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 01:59:57,679 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:57] "GET /register HTTP/1.1" 200 -
+2026-04-26 01:59:57,695 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:57] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 01:59:57,718 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 01:59:57] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 02:00:17,872 - database.db_manager - INFO - User created successfully: gowraw_ (ID: 2)
+2026-04-26 02:00:17,872 - __main__ - INFO - New user registered: gowraw_ (ID: 2)
+2026-04-26 02:00:17,875 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:17] "[32mPOST /register HTTP/1.1[0m" 302 -
+2026-04-26 02:00:17,890 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:17] "GET /login HTTP/1.1" 200 -
+2026-04-26 02:00:17,930 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:17] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 02:00:17,945 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:17] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 02:00:24,945 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:24] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-04-26 02:00:24,969 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:24] "GET /dashboard HTTP/1.1" 200 -
+2026-04-26 02:00:25,073 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:25] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 02:00:25,091 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:25] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 02:00:25,189 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:25] "GET /api/get_users HTTP/1.1" 200 -
+2026-04-26 02:00:25,194 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:25] "GET /api/get_statistics HTTP/1.1" 200 -
+2026-04-26 02:00:25,207 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:25] "GET /api/get_attendance?date=&user_id= HTTP/1.1" 200 -
+2026-04-26 02:00:38,678 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:38] "GET /attendance HTTP/1.1" 200 -
+2026-04-26 02:00:38,719 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:38] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 02:00:38,766 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:38] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 02:00:40,246 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:40] "[33mGET /api/start_camera HTTP/1.1[0m" 404 -
+2026-04-26 02:00:40,273 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:40] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 02:00:40,307 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:40] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 02:00:43,219 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:43] "GET /api/check_attendance_status HTTP/1.1" 200 -
+2026-04-26 02:00:44,106 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:44] "GET / HTTP/1.1" 200 -
+2026-04-26 02:00:44,150 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:44] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 02:00:44,186 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:44] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 02:00:44,188 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:44] "[33mGET /static/images/face-recognition.svg HTTP/1.1[0m" 404 -
+2026-04-26 02:00:46,175 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:46] "GET /api/check_attendance_status HTTP/1.1" 200 -
+2026-04-26 02:00:49,173 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:49] "GET /api/check_attendance_status HTTP/1.1" 200 -
+2026-04-26 02:00:52,178 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:52] "GET /api/check_attendance_status HTTP/1.1" 200 -
+2026-04-26 02:00:55,185 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:55] "GET /api/check_attendance_status HTTP/1.1" 200 -
+2026-04-26 02:00:55,553 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:55] "[33mPOST /api/stop_camera HTTP/1.1[0m" 404 -
+2026-04-26 02:00:56,395 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:56] "[33mGET /api/start_camera HTTP/1.1[0m" 404 -
+2026-04-26 02:00:56,436 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:56] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 02:00:56,456 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:56] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 02:00:59,338 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:00:59] "GET /api/check_attendance_status HTTP/1.1" 200 -
+2026-04-26 02:01:02,371 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:02] "GET /api/check_attendance_status HTTP/1.1" 200 -
+2026-04-26 02:01:03,459 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:03] "GET /dashboard HTTP/1.1" 200 -
+2026-04-26 02:01:03,522 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:03] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 02:01:03,580 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:03] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2026-04-26 02:01:03,694 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:03] "GET /api/get_statistics HTTP/1.1" 200 -
+2026-04-26 02:01:03,742 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:03] "GET /api/get_users HTTP/1.1" 200 -
+2026-04-26 02:01:03,770 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:03] "GET /api/get_attendance?date=&user_id= HTTP/1.1" 200 -
+2026-04-26 02:01:11,566 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:11] "GET /register_face HTTP/1.1" 200 -
+2026-04-26 02:01:11,588 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:11] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-26 02:01:11,610 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:11] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+[ERROR:0@177.979] global obsensor_uvc_stream_channel.cpp:156 cv::obsensor::getStreamChannelGroup Camera index out of range
+2026-04-26 02:01:13,696 - backend.face_recognizer - ERROR - Cannot open camera
+2026-04-26 02:01:13,697 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:13] "POST /api/register_face HTTP/1.1" 200 -
+[ERROR:1@192.685] global obsensor_uvc_stream_channel.cpp:156 cv::obsensor::getStreamChannelGroup Camera index out of range
+2026-04-26 02:01:28,399 - backend.face_recognizer - ERROR - Cannot open camera
+2026-04-26 02:01:28,400 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:01:28] "POST /api/register_face HTTP/1.1" 200 -
+2026-04-26 02:04:45,860 - werkzeug - INFO -  * Detected change in 'D:\\face_recognition_attendance\\backend\\face_recognizer.py', reloading
+2026-04-26 02:04:49,500 - werkzeug - INFO -  * Restarting with stat
+Traceback (most recent call last):
+  File "D:\face_recognition_attendance\app.py", line 12, in <module>
+    from backend.trainer import Trainer
+ModuleNotFoundError: No module named 'backend.trainer'

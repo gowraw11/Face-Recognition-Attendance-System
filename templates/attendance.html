@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Mark Attendance - Face Recognition Attendance System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="fas fa-fingerprint"></i> Live Attendance Marking</h4>
+                </div>
+                <div class="card-body text-center">
+                    <div class="alert alert-warning">
+                        <strong>Note:</strong> Make sure your face is visible and well-lit.
+                        The system will recognize your face from the browser camera and mark attendance automatically.
+                    </div>
+
+                    <button onclick="startAttendance()" class="btn btn-success btn-lg" id="startBtn">
+                        <i class="fas fa-play"></i> Start Camera
+                    </button>
+
+                    <button onclick="stopAttendance()" class="btn btn-danger btn-lg" id="stopBtn"
+                        style="display: none;">
+                        <i class="fas fa-stop"></i> Stop Camera
+                    </button>
+
+                    <div class="mt-4 text-center">
+                        <video id="attendancePreview" autoplay playsinline muted
+                            style="display: none; width: 100%; max-width: 520px; border-radius: 12px; border: 1px solid #dee2e6;"></video>
+                        <canvas id="attendanceCanvas" style="display: none;"></canvas>
+                    </div>
+
+                    <div id="status" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let attendanceStream = null;
+    let attendanceInterval = null;
+    let attendanceBusy = false;
+
+    async function ensureAttendanceStream() {
+        if (attendanceStream) {
+            return attendanceStream;
+        }
+
+        attendanceStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: 'user',
+                width: { ideal: 640 },
+                height: { ideal: 480 }
+            },
+            audio: false
+        });
+
+        const video = document.getElementById('attendancePreview');
+        video.srcObject = attendanceStream;
+        video.style.display = 'block';
+        await video.play();
+        return attendanceStream;
+    }
+
+    function stopAttendanceStream() {
+        if (attendanceStream) {
+            attendanceStream.getTracks().forEach(track => track.stop());
+            attendanceStream = null;
+        }
+    }
+
+    function captureAttendanceFrame() {
+        const video = document.getElementById('attendancePreview');
+        const canvas = document.getElementById('attendanceCanvas');
+        const context = canvas.getContext('2d');
+
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/jpeg', 0.9);
+    }
+
+    async function pollRecognition() {
+        if (attendanceBusy || !attendanceStream) {
+            return;
+        }
+
+        attendanceBusy = true;
+        const frame = captureAttendanceFrame();
+
+        $.ajax({
+            url: '/api/recognize_attendance_frame',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ frame: frame }),
+            success: function (response) {
+                if (!response.success) {
+                    $('#status').html(`
+                        <div class="alert alert-danger">
+                            <strong>Error!</strong> ${response.message}
+                        </div>
+                    `);
+                    return;
+                }
+
+                if (response.recognized && response.marked) {
+                    $('#status').html(`
+                        <div class="alert alert-success">
+                            <strong>Success!</strong> Attendance marked for ${response.name} with ${response.confidence}% confidence.
+                        </div>
+                    `);
+                    stopAttendance();
+                    return;
+                }
+
+                if (response.recognized && !response.marked) {
+                    $('#status').html(`
+                        <div class="alert alert-info">
+                            <strong>Recognized:</strong> ${response.name}. ${response.message}
+                        </div>
+                    `);
+                    stopAttendance();
+                    return;
+                }
+
+                $('#status').html(`
+                    <div class="alert alert-secondary">
+                        <strong>Scanning...</strong> ${response.message}
+                    </div>
+                `);
+            },
+            error: function () {
+                $('#status').html(`
+                    <div class="alert alert-danger">
+                        <strong>Error!</strong> Failed to process camera frames for attendance.
+                    </div>
+                `);
+            },
+            complete: function () {
+                attendanceBusy = false;
+            }
+        });
+    }
+
+    async function startAttendance() {
+        $('#startBtn').hide();
+        $('#stopBtn').show();
+        $('#status').html(`
+            <div class="alert alert-info">
+                <strong>Starting camera...</strong> Please look directly at the camera.
+            </div>
+        `);
+
+        try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error('This browser does not support camera access.');
+            }
+
+            await ensureAttendanceStream();
+            attendanceInterval = setInterval(pollRecognition, 1200);
+        } catch (error) {
+            stopAttendance();
+            $('#status').html(`
+                <div class="alert alert-danger">
+                    <strong>Error!</strong> ${error.message}
+                </div>
+            `);
+        }
+    }
+
+    function stopAttendance() {
+        if (attendanceInterval) {
+            clearInterval(attendanceInterval);
+            attendanceInterval = null;
+        }
+
+        attendanceBusy = false;
+        stopAttendanceStream();
+        $('#attendancePreview').hide();
+        $('#startBtn').show();
+        $('#stopBtn').hide();
+    }
+</script>
+{% endblock %}
