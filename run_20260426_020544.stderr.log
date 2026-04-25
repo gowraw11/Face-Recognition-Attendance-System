@@ -245,3 +245,24 @@
 2026-04-26 02:51:18,159 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:51:18] "[36mGET /static/images/face-recognition.svg HTTP/1.1[0m" 304 -
 2026-04-26 02:51:18,427 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:51:18] "[36mGET /static/js/main.js?v=20260426b HTTP/1.1[0m" 304 -
 2026-04-26 02:51:18,757 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 02:51:18] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-26 03:06:18,117 - werkzeug - INFO -  * Detected change in 'D:\\face_recognition_attendance\\app.py', reloading
+2026-04-26 03:06:18,693 - werkzeug - INFO -  * Restarting with stat
+2026-04-26 03:06:19,436 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 03:06:19,642 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 03:06:19,644 - __main__ - INFO - Database initialized successfully
+2026-04-26 03:06:19,656 - werkzeug - WARNING -  * Debugger is active!
+2026-04-26 03:06:19,663 - werkzeug - INFO -  * Debugger PIN: 860-196-846
+2026-04-26 03:06:25,879 - werkzeug - INFO -  * Detected change in 'D:\\face_recognition_attendance\\database\\db_manager.py', reloading
+2026-04-26 03:06:25,994 - werkzeug - INFO -  * Restarting with stat
+2026-04-26 03:06:26,597 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 03:06:26,747 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 03:06:26,750 - __main__ - INFO - Database initialized successfully
+2026-04-26 03:06:26,758 - werkzeug - WARNING -  * Debugger is active!
+2026-04-26 03:06:26,767 - werkzeug - INFO -  * Debugger PIN: 860-196-846
+2026-04-26 03:06:54,178 - werkzeug - INFO -  * Detected change in 'D:\\face_recognition_attendance\\backend\\face_recognizer.py', reloading
+2026-04-26 03:06:54,285 - werkzeug - INFO -  * Restarting with stat
+2026-04-26 03:06:54,849 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 03:06:54,975 - database.db_manager - INFO - Database tables created successfully
+2026-04-26 03:06:54,976 - __main__ - INFO - Database initialized successfully
+2026-04-26 03:06:54,987 - werkzeug - WARNING -  * Debugger is active!
+2026-04-26 03:06:54,992 - werkzeug - INFO -  * Debugger PIN: 860-196-846
