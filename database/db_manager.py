@@ -18,7 +18,19 @@ class DatabaseManager:
         Args:
             db_path (str): Path to SQLite database file
         """
-        self.db_path = db_path
+        if os.environ.get('VERCEL'):
+            # Vercel has a read-only filesystem except for /tmp
+            self.db_path = '/tmp/attendance.db'
+            # If the original database exists, copy it to /tmp to preserve initial data
+            if os.path.exists(db_path):
+                try:
+                    import shutil
+                    shutil.copy2(db_path, self.db_path)
+                except Exception:
+                    pass
+        else:
+            self.db_path = db_path
+            
         self._initialize_database()
 
     def _initialize_database(self):
@@ -51,7 +63,8 @@ class DatabaseManager:
             sqlite3.Connection: Database connection object
         """
         # Ensure instance directory exists
-        os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
+        if not os.environ.get('VERCEL'):
+            os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
         
         # Create connection with row factory for named columns
         conn = sqlite3.connect(self.db_path)

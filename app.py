@@ -16,7 +16,11 @@ from datetime import datetime
 import threading
 
 # Ensure log output path exists before configuring FileHandler.
-os.makedirs('logs', exist_ok=True)
+if not os.environ.get('VERCEL'):
+    try:
+        os.makedirs('logs', exist_ok=True)
+    except Exception:
+        pass
 
 # Initialize Flask app
 app = Flask(__name__)
@@ -25,13 +29,17 @@ app.config['UPLOAD_FOLDER'] = 'dataset'
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 
 # Initialize logging
+log_handlers = [logging.StreamHandler()]
+if not os.environ.get('VERCEL'):
+    try:
+        log_handlers.append(logging.FileHandler('logs/app.log'))
+    except Exception:
+        pass
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler('logs/app.log'),
-        logging.StreamHandler()
-    ]
+    handlers=log_handlers
 )
 logger = logging.getLogger(__name__)
 
@@ -605,9 +613,13 @@ def utility_processor():
 
 if __name__ == '__main__':
     # Create required directories
-    directories = ['dataset', 'trainer', 'logs', 'exports', 'static/images']
-    for directory in directories:
-        os.makedirs(directory, exist_ok=True)
+    if not os.environ.get('VERCEL'):
+        directories = ['dataset', 'trainer', 'logs', 'exports', 'static/images']
+        for directory in directories:
+            try:
+                os.makedirs(directory, exist_ok=True)
+            except Exception:
+                pass
     
     # Initialize database
     try:

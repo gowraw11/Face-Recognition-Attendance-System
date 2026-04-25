@@ -18,9 +18,23 @@ logger = logging.getLogger(__name__)
 
 class FaceRecognizer:
     def __init__(self, db_path='data/attendance.db', dataset_path='dataset', model_path='trainer/trainer.yml'):
-        self.db_path = db_path
-        self.dataset_path = dataset_path
-        self.model_path = model_path
+        if os.environ.get('VERCEL'):
+            self.db_path = '/tmp/attendance.db'
+            self.dataset_path = '/tmp/dataset'
+            self.model_path = '/tmp/trainer/trainer.yml'
+            
+            # Copy existing model if it exists
+            if os.path.exists(model_path) and not os.path.exists(self.model_path):
+                try:
+                    os.makedirs(os.path.dirname(self.model_path), exist_ok=True)
+                    import shutil
+                    shutil.copy2(model_path, self.model_path)
+                except Exception:
+                    pass
+        else:
+            self.db_path = db_path
+            self.dataset_path = dataset_path
+            self.model_path = model_path
         self.face_cascade = cv2.CascadeClassifier(
             cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
         )
@@ -34,8 +48,13 @@ class FaceRecognizer:
             )
 
         self.recognizer = cv2.face.LBPHFaceRecognizer_create()
-        os.makedirs(self.dataset_path, exist_ok=True)
-        os.makedirs(os.path.dirname(self.model_path), exist_ok=True)
+        if not os.environ.get('VERCEL'):
+            os.makedirs(self.dataset_path, exist_ok=True)
+            os.makedirs(os.path.dirname(self.model_path), exist_ok=True)
+        else:
+            # On Vercel, we must use /tmp
+            os.makedirs(self.dataset_path, exist_ok=True)
+            os.makedirs(os.path.dirname(self.model_path), exist_ok=True)
 
         if os.path.exists(self.model_path):
             self.recognizer.read(self.model_path)
